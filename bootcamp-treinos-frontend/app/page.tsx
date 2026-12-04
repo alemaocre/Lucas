@@ -22,7 +22,7 @@ export default async function HomePage() {
 
   return (
     <main className="mx-auto min-h-dvh w-full max-w-md bg-background">
-      <header className="relative h-[360px] w-full overflow-hidden rounded-b-[32px]">
+      <header className="relative h-[300px] w-full overflow-hidden rounded-b-[32px]">
         <Image
           src="/images/hero-home.jpg"
           alt=""
@@ -45,7 +45,7 @@ export default async function HomePage() {
             </div>
             <Button
               asChild
-              className="h-11 shrink-0 rounded-full px-5 text-sm font-semibold"
+              className="h-8 shrink-0 rounded-full px-4 text-sm font-semibold"
             >
               <Link href={boraHref}>Bora!</Link>
             </Button>
@@ -53,7 +53,7 @@ export default async function HomePage() {
         </div>
       </header>
 
-      <div className="flex flex-col gap-7 px-5 pb-32 pt-6">
+      <div className="flex flex-col gap-4 px-5 pb-32 pt-5">
         <section className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold">Consistência</h2>

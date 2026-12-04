@@ -59,7 +59,7 @@ export const Chat = () => {
       new DefaultChatTransport({
         api: `${process.env.NEXT_PUBLIC_API_URL}/ai`,
         credentials: "include",
-        body: { initialMessage },
+        body: initialMessage ? { initialMessage } : {},
       }),
     [initialMessage],
   );
@@ -126,7 +126,7 @@ export const Chat = () => {
           "fixed z-50 mx-auto flex w-full flex-col bg-background",
           isOnboarding
             ? "inset-0 h-dvh max-w-md"
-            : "inset-x-0 bottom-0 h-[72dvh] max-w-md overflow-hidden rounded-t-[32px] shadow-2xl",
+            : "inset-x-4 bottom-4 h-[82dvh] max-w-md overflow-hidden rounded-[32px] shadow-2xl",
         )}
       >
         <div className="flex items-center justify-between border-b px-5 py-4">
@@ -142,14 +142,16 @@ export const Chat = () => {
               </span>
             </div>
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={handleClose}
-            aria-label="Fechar chat"
-          >
-            <X className="size-6 text-muted-foreground" />
-          </Button>
+          {!isOnboarding && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={handleClose}
+              aria-label="Fechar chat"
+            >
+              <X className="size-6 text-muted-foreground" />
+            </Button>
+          )}
         </div>
 
         <div className="flex-1 space-y-3 overflow-y-auto px-5 py-5">
@@ -218,18 +220,20 @@ export const Chat = () => {
           )}
         </div>
 
-        <div className="flex gap-2 overflow-x-auto border-t px-5 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {suggestions.map((suggestion) => (
-            <button
-              key={suggestion}
-              type="button"
-              onClick={() => sendMessage({ text: suggestion })}
-              className="shrink-0 rounded-full bg-[#EEF3FF] px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-[#E0E8FF]"
-            >
-              {suggestion}
-            </button>
-          ))}
-        </div>
+        {!isOnboarding && (
+          <div className="flex gap-2 overflow-x-auto border-t px-5 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {suggestions.map((suggestion) => (
+              <button
+                key={suggestion}
+                type="button"
+                onClick={() => sendMessage({ text: suggestion })}
+                className="shrink-0 rounded-full bg-[#EEF3FF] px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-[#E0E8FF]"
+              >
+                {suggestion}
+              </button>
+            ))}
+          </div>
+        )}
 
         <Form {...form}>
           <form onSubmit={handleSubmit} className="border-t px-5 py-4">

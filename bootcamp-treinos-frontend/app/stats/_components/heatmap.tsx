@@ -78,9 +78,9 @@ export const Heatmap = ({ from, to, consistencyByDay }: HeatmapProps) => {
         ))}
       </div>
 
-      <div className="flex w-full gap-1">
+      <div className="flex w-full gap-0.5">
         {weeks.map((week, weekIndex) => (
-          <div key={weekIndex} className="flex flex-1 flex-col gap-1">
+          <div key={weekIndex} className="flex flex-1 flex-col gap-0.5">
             {week.map((day) => {
               const key = day.format("YYYY-MM-DD");
               const dayData = consistencyByDay[key];

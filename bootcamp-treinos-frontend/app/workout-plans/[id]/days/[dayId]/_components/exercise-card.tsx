@@ -27,7 +27,7 @@ export const ExerciseCard = ({
   };
 
   return (
-    <Card className="gap-4 rounded-2xl px-5 py-5 shadow-none">
+    <Card className="gap-2 rounded-2xl px-4 py-3 shadow-none">
       <div className="flex items-start justify-between gap-3">
         <span className="text-lg font-semibold leading-snug">{name}</span>
         <button

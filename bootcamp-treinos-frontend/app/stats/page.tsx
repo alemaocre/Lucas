@@ -46,14 +46,14 @@ export default async function StatsPage() {
 
   return (
     <main className="mx-auto min-h-dvh w-full max-w-md bg-background pb-32">
-      <header className="px-5 pt-7">
+      <header className="px-5 pt-6">
         <Logo />
       </header>
 
-      <div className="flex flex-col gap-7 px-5 pt-6">
+      <div className="flex flex-col gap-5 px-5">
         <section
           className={cn(
-            "relative h-[235px] overflow-hidden rounded-3xl bg-black",
+            "relative h-[210px] overflow-hidden rounded-3xl bg-black",
             !hasStreak && "grayscale",
           )}
         >

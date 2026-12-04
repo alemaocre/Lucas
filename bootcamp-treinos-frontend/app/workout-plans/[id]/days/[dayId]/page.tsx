@@ -55,7 +55,7 @@ export default async function WorkoutDayPage({ params }: WorkoutDayPageProps) {
   );
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-md bg-background pb-44">
+    <main className="mx-auto min-h-dvh w-full max-w-md bg-background pb-28">
       <header className="flex items-center justify-between px-5 pb-4 pt-4">
         <BackButton />
         <h1 className="text-lg font-semibold">{pageTitle}</h1>
@@ -66,6 +66,7 @@ export default async function WorkoutDayPage({ params }: WorkoutDayPageProps) {
         <WorkoutDayCard
           workoutDay={{
             ...workoutDay,
+            name: workoutDay.name.replace(/^Treino [A-Z] - /i, ""),
             exercisesCount: workoutDay.exercises.length,
           }}
           variant="day"
@@ -86,7 +87,7 @@ export default async function WorkoutDayPage({ params }: WorkoutDayPageProps) {
         </WorkoutDayCard>
       </div>
 
-      <section className="flex flex-col gap-4 px-5 pt-6">
+      <section className="flex flex-col gap-5 px-5 pt-5">
         {workoutDay.isRest ? (
           <p className="py-8 text-center text-sm text-muted-foreground">
             Hoje é dia de descanso. Aproveite para recuperar!

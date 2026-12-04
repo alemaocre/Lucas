@@ -1,19 +1,19 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { headers } from "next/headers";
 
 import {
   startWorkoutSession,
   updateWorkoutSession,
 } from "@/app/_lib/api/fetch-generated";
+import { getApiHeaders } from "@/app/_lib/server-auth";
 
 export const startWorkoutAction = async (
   workoutPlanId: string,
   workoutDayId: string,
 ) => {
   await startWorkoutSession(workoutPlanId, workoutDayId, {
-    headers: await headers(),
+    headers: await getApiHeaders(),
     cache: "no-store",
   });
 
@@ -32,7 +32,7 @@ export const completeWorkoutAction = async (
     sessionId,
     { completedAt: new Date().toISOString() },
     {
-      headers: await headers(),
+      headers: await getApiHeaders(),
       cache: "no-store",
     },
   );

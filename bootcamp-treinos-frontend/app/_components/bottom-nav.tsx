@@ -1,8 +1,8 @@
 import { BarChart3, CalendarDays, House, User } from "lucide-react";
 import dayjs from "dayjs";
-import { headers } from "next/headers";
 
 import { getHomeData } from "@/app/_lib/api/fetch-generated";
+import { getApiHeaders } from "@/app/_lib/server-auth";
 
 import { ChatOpenButton } from "./chat-open-button";
 import { NavItem } from "./nav-item";
@@ -15,7 +15,7 @@ interface BottomNavProps {
 
 export const BottomNav = async ({ active }: BottomNavProps) => {
   const homeData = await getHomeData(dayjs().format("YYYY-MM-DD"), {
-    headers: await headers(),
+    headers: await getApiHeaders(),
     cache: "no-store",
   });
 

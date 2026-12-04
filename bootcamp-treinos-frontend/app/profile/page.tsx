@@ -4,8 +4,8 @@ import { BottomNav } from "@/app/_components/bottom-nav";
 import { Logo } from "@/app/_components/logo";
 import { SignOutButton } from "@/app/_components/sign-out-button";
 import { ensureUserWithPlan } from "@/app/_lib/server-auth";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
+import { ProfileAvatar } from "./_components/profile-avatar";
 import { ProfileStat } from "./_components/profile-stat";
 
 export const instant = false;
@@ -32,20 +32,19 @@ export default async function ProfilePage() {
 
   return (
     <main className="mx-auto min-h-dvh w-full max-w-md bg-background pb-32">
-      <header className="px-5 pt-7">
+      <header className="px-5 pt-6">
         <Logo />
       </header>
 
-      <div className="flex flex-col gap-7 px-5 pt-6">
+      <div className="flex flex-col gap-4 px-5 pt-5">
         <div className="flex items-center gap-4">
-          <Avatar className="size-16">
-            <AvatarImage src={user.image ?? undefined} alt={user.name} />
-            <AvatarFallback className="text-lg font-semibold">
-              {initials}
-            </AvatarFallback>
-          </Avatar>
+          <ProfileAvatar
+            src={user.image}
+            name={user.name}
+            initials={initials}
+          />
           <div className="min-w-0">
-            <h1 className="truncate text-xl font-bold">{user.name}</h1>
+            <h1 className="truncate text-2xl font-bold">{user.name}</h1>
             <p className="text-sm text-muted-foreground">Plano Básico</p>
           </div>
         </div>

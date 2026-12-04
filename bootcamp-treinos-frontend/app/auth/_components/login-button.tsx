@@ -37,7 +37,8 @@ export const LoginButton = () => {
 
     const { error } = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/",
+      callbackURL: `${window.location.origin}/`,
+      errorCallbackURL: `${window.location.origin}/auth`,
     });
 
     if (error) {
@@ -50,7 +51,7 @@ export const LoginButton = () => {
     <div className="flex flex-col items-center">
       <Button
         size="lg"
-        className="h-12 rounded-full bg-white px-5 text-sm font-semibold text-foreground shadow-none hover:bg-white/90"
+        className="h-10 min-w-[232px] rounded-full bg-white px-8 text-sm font-semibold text-foreground shadow-none hover:bg-white/90"
         onClick={handleLogin}
         disabled={isPending}
       >

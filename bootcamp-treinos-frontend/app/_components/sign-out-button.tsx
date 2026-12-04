@@ -21,7 +21,7 @@ export const SignOutButton = () => {
   return (
     <Button
       variant="ghost"
-      className="mx-auto h-11 gap-2 text-sm font-semibold text-destructive hover:bg-destructive/10 hover:text-destructive"
+      className="mx-auto h-9 gap-2 text-sm font-semibold text-destructive hover:bg-destructive/10 hover:text-destructive"
       onClick={handleSignOut}
       disabled={isPending}
     >

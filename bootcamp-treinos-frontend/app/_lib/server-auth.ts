@@ -9,11 +9,20 @@ import {
 
 import { authClient } from "./auth-client";
 
-export const getApiHeaders = async () => headers();
+export const getApiHeaders = async () => {
+  const requestHeaders = await headers();
+  const cookie = requestHeaders.get("cookie");
+  const authorization = requestHeaders.get("authorization");
+
+  return {
+    ...(cookie ? { cookie } : {}),
+    ...(authorization ? { authorization } : {}),
+  };
+};
 
 export const requireUser = async () => {
   const session = await authClient.getSession({
-    fetchOptions: { headers: await headers() },
+    fetchOptions: { headers: await getApiHeaders() },
   });
 
   if (!session?.data?.user) {
@@ -25,7 +34,7 @@ export const requireUser = async () => {
 
 export const ensureUserWithPlan = async () => {
   const user = await requireUser();
-  const requestHeaders = await headers();
+  const requestHeaders = await getApiHeaders();
 
   const [homeData, trainData] = await Promise.all([
     getHomeData(dayjs().format("YYYY-MM-DD"), {

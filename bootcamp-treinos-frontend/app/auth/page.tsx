@@ -31,21 +31,21 @@ export default async function AuthPage() {
 
       <div className="relative z-10 flex min-h-dvh flex-col">
         <div className="flex justify-center pt-12">
-          <span className="text-3xl font-black tracking-tighter text-white">
+          <span className="text-4xl font-black tracking-tighter text-white">
             FIT.AI
           </span>
         </div>
 
-        <section className="mt-auto rounded-t-[32px] bg-primary px-6 pb-6 pt-10 text-center text-primary-foreground">
-          <h1 className="mx-auto max-w-[330px] text-[32px] font-semibold leading-[1.15]">
+        <section className="mt-auto rounded-t-[32px] bg-primary px-5 pb-9 pt-12 text-center text-primary-foreground">
+          <h1 className="mx-auto max-w-[350px] text-[32px] font-semibold leading-[1.15]">
             O app que vai transformar a forma como você treina.
           </h1>
 
-          <div className="mt-8 flex justify-center">
+          <div className="mt-6 flex justify-center">
             <LoginButton />
           </div>
 
-          <p className="mt-14 text-xs text-white/60">
+          <p className="mt-16 text-sm text-white/60">
             ©2026 Copyright FIT.AI, Todos os direitos reservados
           </p>
         </section>

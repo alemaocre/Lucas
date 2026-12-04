@@ -25,7 +25,7 @@ export const ConsistencyTracker = ({
 
   return (
     <div className="flex items-stretch gap-3">
-      <div className="flex flex-1 items-center justify-between rounded-2xl border bg-background px-4 py-5">
+      <div className="flex flex-1 items-center justify-between rounded-2xl border bg-background px-4 py-4">
         {Array.from({ length: 7 }).map((_, index) => {
           const day = weekStart.add(index, "day");
           const key = day.format("YYYY-MM-DD");
@@ -60,7 +60,7 @@ export const ConsistencyTracker = ({
         })}
       </div>
 
-      <div className="flex w-28 flex-col items-center justify-center gap-0.5 rounded-2xl bg-[#FFF4EC]">
+      <div className="flex w-20 flex-row items-center justify-center gap-1.5 rounded-2xl bg-[#FFF4EC]">
         <Flame className="size-7 fill-orange-500 text-orange-500" />
         <span className="text-2xl font-bold leading-none">{workoutStreak}</span>
       </div>

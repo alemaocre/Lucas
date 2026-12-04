@@ -38,7 +38,7 @@ export default async function WorkoutPlanPage({
 
   return (
     <main className="mx-auto min-h-dvh w-full max-w-md bg-background">
-      <header className="relative h-[340px] w-full overflow-hidden rounded-b-[32px]">
+      <header className="relative h-[296px] w-full overflow-hidden rounded-b-[32px]">
         <Image
           src="/images/plan-header.jpg"
           alt=""
@@ -60,7 +60,7 @@ export default async function WorkoutPlanPage({
         </div>
       </header>
 
-      <section className="flex flex-col gap-4 px-5 pb-32 pt-6">
+      <section className="flex flex-col gap-3 px-5 pb-32 pt-5">
         {sortedDays.map((workoutDay) => (
           <WorkoutDayCard
             key={workoutDay.id}

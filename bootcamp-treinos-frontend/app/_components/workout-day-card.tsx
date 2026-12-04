@@ -26,13 +26,13 @@ interface WorkoutDayCardProps {
 }
 
 const heightByVariant = {
-  home: "h-64",
-  plan: "h-[190px]",
-  day: "h-[210px]",
+  home: "h-[200px]",
+  plan: "h-[200px]",
+  day: "h-[200px]",
 };
 
 const titleByVariant = {
-  home: "text-3xl",
+  home: "text-2xl",
   plan: "text-2xl",
   day: "text-3xl",
 };
@@ -97,28 +97,28 @@ export const WorkoutDayCard = ({
           {weekDayLabel[workoutDay.weekDay]}
         </span>
 
-        <div className="flex items-end justify-between gap-3">
-          <div className="min-w-0">
-            <h3
-              className={cn(
-                "font-bold leading-tight text-white",
-                titleByVariant[variant],
-              )}
-            >
-              {workoutDay.name}
-            </h3>
-            <div className="mt-2 flex items-center gap-4 text-sm text-white/80">
-              <span className="flex items-center gap-1.5">
+        <div className="flex flex-col gap-2">
+          <h3
+            className={cn(
+              "line-clamp-2 font-bold leading-tight text-white",
+              titleByVariant[variant],
+            )}
+          >
+            {workoutDay.name}
+          </h3>
+          <div className="flex items-end justify-between gap-3">
+            <div className="flex items-center gap-3 text-sm text-white/80">
+              <span className="flex items-center gap-1.5 whitespace-nowrap">
                 <Clock className="size-4" />
                 {durationInMinutes}min
               </span>
-              <span className="flex items-center gap-1.5">
+              <span className="flex items-center gap-1.5 whitespace-nowrap">
                 <Dumbbell className="size-4" />
                 {workoutDay.exercisesCount} exercícios
               </span>
             </div>
+            {children}
           </div>
-          {children}
         </div>
       </div>
     </article>
