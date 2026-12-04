@@ -1,4 +1,9 @@
-node_modules
+node_modules/
 .env
-dist
-src/generated/prisma
+.env.local
+.env.*.local
+dist/
+src/generated/prisma/
+*.log
+check-session.ts
+inspect-auth.ts

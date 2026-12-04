@@ -5,10 +5,15 @@ import fastifySwagger from "@fastify/swagger";
 import fastifyApiReference from "@scalar/fastify-api-reference";
 import Fastify from "fastify";
 import { jsonSchemaTransform, serializerCompiler, validatorCompiler, ZodTypeProvider } from "fastify-type-provider-zod";
+import z from "zod/v4";
+
 import { auth } from "./lib/auth.js";
 import { env } from "./lib/env.js";
+import { aiRoutes } from "./routes/ai.js";
+import { homeRoutes } from "./routes/home.js";
+import { meRoutes } from "./routes/me.js";
+import { statsRoutes } from "./routes/stats.js";
 import { workoutPlanRoutes } from "./routes/workout-plan.js";
-import z from "zod/v4";
 
 const app = Fastify({
   logger: true,
@@ -52,6 +57,7 @@ await app.register(fastifyApiReference, {
 await app.register(fastifyCors, {
   origin: ["http://localhost:3000"],
   credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 });
 
 app.withTypeProvider<ZodTypeProvider>().route({
@@ -88,6 +94,9 @@ app.withTypeProvider<ZodTypeProvider>().route({
 app.route({
   method: ["GET", "POST"],
   url: "/api/auth/*",
+  schema: {
+    hide: true,
+  },
   async handler(request, reply) {
     try {
       const url = new URL(request.url, `http://${request.headers.host}`);
@@ -118,6 +127,10 @@ app.route({
 });
 
 await app.register(workoutPlanRoutes, { prefix: "/workout-plans" });
+await app.register(homeRoutes, { prefix: "/home" });
+await app.register(meRoutes, { prefix: "/me" });
+await app.register(statsRoutes, { prefix: "/stats" });
+await app.register(aiRoutes, { prefix: "/ai" });
 
 try {
   await app.listen({ port: env.PORT });

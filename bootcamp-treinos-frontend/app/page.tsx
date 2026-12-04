@@ -1,69 +1,102 @@
 import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+import { BottomNav } from "@/app/_components/bottom-nav";
+import { ConsistencyTracker } from "@/app/_components/consistency-tracker";
+import { Logo } from "@/app/_components/logo";
+import { WorkoutDayCard } from "@/app/_components/workout-day-card";
+import { ensureUserWithPlan } from "@/app/_lib/server-auth";
+import { Button } from "@/components/ui/button";
+
+export const instant = false;
+
+export default async function HomePage() {
+  const { user, homeData } = await ensureUserWithPlan();
+  const firstName = user.name.split(" ")[0];
+  const todayWorkoutDay = homeData.todayWorkoutDay;
+  const boraHref = todayWorkoutDay
+    ? `/workout-plans/${todayWorkoutDay.workoutPlanId}/days/${todayWorkoutDay.id}`
+    : homeData.activeWorkoutPlanId
+      ? `/workout-plans/${homeData.activeWorkoutPlanId}`
+      : "/onboarding";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <main className="mx-auto min-h-dvh w-full max-w-md bg-background">
+      <header className="relative h-[360px] w-full overflow-hidden rounded-b-[32px]">
         <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/images/hero-home.jpg"
+          alt=""
+          fill
           priority
+          sizes="(max-width: 448px) 100vw, 448px"
+          className="object-cover object-[center_22%]"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/30" />
+        <div className="relative z-10 flex h-full flex-col justify-between px-5 pb-6 pt-7">
+          <Logo tone="light" />
+          <div className="flex items-end justify-between gap-4">
+            <div className="min-w-0">
+              <h1 className="truncate text-3xl font-bold text-white">
+                Olá, {firstName}
+              </h1>
+              <p className="mt-1 text-base text-white/70">
+                Bora treinar hoje?
+              </p>
+            </div>
+            <Button
+              asChild
+              className="h-11 shrink-0 rounded-full px-5 text-sm font-semibold"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <Link href={boraHref}>Bora!</Link>
+            </Button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+      </header>
+
+      <div className="flex flex-col gap-7 px-5 pb-32 pt-6">
+        <section className="flex flex-col gap-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-bold">Consistência</h2>
+            <Link
+              href="/stats"
+              className="text-sm font-medium text-primary hover:underline"
+            >
+              Ver histórico
+            </Link>
+          </div>
+          <ConsistencyTracker
+            consistencyByDay={homeData.consistencyByDay}
+            workoutStreak={homeData.workoutStreak}
+          />
+        </section>
+
+        <section className="flex flex-col gap-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-bold">Treino de Hoje</h2>
+            {homeData.activeWorkoutPlanId && (
+              <Link
+                href={`/workout-plans/${homeData.activeWorkoutPlanId}`}
+                className="text-sm font-medium text-primary hover:underline"
+              >
+                Ver treinos
+              </Link>
+            )}
+          </div>
+          {todayWorkoutDay ? (
+            <WorkoutDayCard
+              workoutDay={todayWorkoutDay}
+              variant="home"
+              href={`/workout-plans/${todayWorkoutDay.workoutPlanId}/days/${todayWorkoutDay.id}`}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          ) : (
+            <div className="flex h-40 items-center justify-center rounded-3xl bg-[#F3F4F6] px-6 text-center text-sm text-muted-foreground">
+              Nenhum treino programado para hoje.
+            </div>
+          )}
+        </section>
+      </div>
+
+      <BottomNav active="home" />
+    </main>
   );
 }
