@@ -72,6 +72,25 @@ export const Chat = () => {
   });
 
   const lastSentInitialMessage = useRef<string | null>(null);
+  const hasCreatedPlan = messages.some((message) =>
+    message.parts.some(
+      (part) =>
+        part.type === "tool-createWorkoutPlan" &&
+        part.state === "output-available",
+    ),
+  );
+
+  useEffect(() => {
+    if (!isOnboarding || !hasCreatedPlan) {
+      return;
+    }
+
+    if (status === "submitted" || status === "streaming") {
+      return;
+    }
+
+    window.location.replace("/");
+  }, [hasCreatedPlan, isOnboarding, status]);
 
   useEffect(() => {
     if (chatOpen !== "true" || !initialMessage) {
@@ -215,7 +234,7 @@ export const Chat = () => {
 
           {error && (
             <p className="text-sm text-destructive">
-              Não foi possível falar com o Coach AI. Tente novamente.
+              Nǜo foi poss��vel falar com o Coach AI. Tente novamente.
             </p>
           )}
         </div>
