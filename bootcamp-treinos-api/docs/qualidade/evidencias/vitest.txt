@@ -1,0 +1,13 @@
+
+> bootcamp-treinos-api@1.0.0 test 
+> vitest run
+
+
+ RUN  v4.1.12 
+
+
+ Test Files  8 passed (8)
+      Tests  66 passed (66)
+   Start at  21:04:01
+   Duration  5.01s (transform 612ms, setup 41ms, import 2.88s, tests 2.01s, environment 1ms)
+

@@ -18,38 +18,41 @@ interface OutputDto {
 
 export class StartWorkoutSession {
   async execute(dto: InputDto): Promise<OutputDto> {
-    const workoutDay = await prisma.workoutDay.findFirst({
-      where: {
-        id: dto.workoutDayId,
-        workoutPlanId: dto.workoutPlanId,
-        workoutPlan: {
-          userId: dto.userId,
+    const session = await prisma.$transaction(async (tx) => {
+      // A segunda transa??o espera pelo mesmo dia antes de consultar as sess?es.
+      const [workoutDay] = await tx.$queryRaw<Array<{ id: string }>>`
+        SELECT day.id
+        FROM "WorkoutDay" AS day
+        JOIN "WorkoutPlan" AS plan ON plan.id = day."workoutPlanId"
+        WHERE day.id = ${dto.workoutDayId}
+          AND plan.id = ${dto.workoutPlanId}
+          AND plan."userId" = ${dto.userId}
+        FOR NO KEY UPDATE OF day
+      `;
+
+      if (!workoutDay) {
+        throw new NotFoundError("Workout day not found");
+      }
+
+      const inProgressSession = await tx.workoutSession.findFirst({
+        where: {
+          workoutDayId: workoutDay.id,
+          startedAt: { not: null },
+          completedAt: null,
         },
-      },
-    });
+      });
 
-    if (!workoutDay) {
-      throw new NotFoundError("Workout day not found");
-    }
+      if (inProgressSession) {
+        throw new SessionAlreadyStartedError();
+      }
 
-    const inProgressSession = await prisma.workoutSession.findFirst({
-      where: {
-        workoutDayId: dto.workoutDayId,
-        startedAt: { not: null },
-        completedAt: null,
-      },
-    });
-
-    if (inProgressSession) {
-      throw new SessionAlreadyStartedError();
-    }
-
-    const session = await prisma.workoutSession.create({
-      data: {
-        workoutDayId: dto.workoutDayId,
-        startedAt: new Date(),
-      },
-    });
+      return tx.workoutSession.create({
+        data: {
+          workoutDayId: workoutDay.id,
+          startedAt: new Date(),
+        },
+      });
+    }, { isolationLevel: "ReadCommitted" });
 
     return {
       id: session.id,

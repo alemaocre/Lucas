@@ -133,10 +133,15 @@ export const HomeParamsSchema = z.object({
   date: z.iso.date(),
 });
 
-export const StatsQuerySchema = z.object({
-  from: z.iso.date(),
-  to: z.iso.date(),
-});
+export const StatsQuerySchema = z
+  .object({
+    from: z.iso.date(),
+    to: z.iso.date(),
+  })
+  .refine(({ from, to }) => from <= to, {
+    path: ["to"],
+    message: "The end date must be on or after the start date",
+  });
 
 export const WorkoutPlanParamsSchema = z.object({
   workoutPlanId: z.string(),

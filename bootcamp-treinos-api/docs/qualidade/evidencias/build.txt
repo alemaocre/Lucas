@@ -1,0 +1,7 @@
+
+> bootcamp-treinos-api@1.0.0 build 
+> tsc
+
+build exit code: 0
+TypeScript estrito dos testes: exit code 0
+ESLint no escopo alterado: exit code 0

@@ -7,3 +7,5 @@ src/generated/prisma/
 *.log
 check-session.ts
 inspect-auth.ts
+.env.test
+coverage/

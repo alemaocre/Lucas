@@ -1,0 +1,92 @@
+
+> bootcamp-treinos-api@1.0.0 test 
+> vitest run "--project" "integration" "-t" "Regressões investigadas"
+
+
+ RUN  v4.1.12 
+
+ ❯ |integration| test/integration/api.test.ts (13 tests | 3 failed | 9 skipped) 485ms
+     × rejeita intervalo de datas invertido 128ms
+     × preserva a data da primeira conclusão no reenvio 45ms
+     × investiga a corrida mantendo a primeira cria??o pendente 42ms
+pnpm.cmd : 
+No linha:38 caractere:1
++ pnpm.cmd test --project integration -t 'Regressões investigadas' 2>&1 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| test/integration/api.test.ts > Regressões investigadas > rejeita intervalo de datas invertido
+AssertionError: expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ test/integration/api.test.ts:135:33
+    133|     const { headers } = await createUser();
+    134|     const response = await app.inject({ url: "/stats?from=2026-12-08&t…
+    135|     expect(response.statusCode).toBe(400);
+       |                                 ^
+    136|   });
+    137|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |integration| test/integration/api.test.ts > Regressões investigadas > preserva a data da primeira conclusão no 
+reenvio
+AssertionError: expected { …(6) } to match object { Object (completedAt) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "completedAt": 2026-12-07T15:10:00.000Z,
++   "completedAt": 2026-12-07T15:20:00.000Z,
+  }
+
+ ❯ test/integration/api.test.ts:152:8
+    150|     });
+    151|     expect(await prisma.workoutSession.findUnique({ where: { id: sessi…
+    152|       .toMatchObject({ completedAt });
+       |        ^
+    153|   });
+    154|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |integration| test/integration/api.test.ts > Regressões investigadas > investiga a corrida mantendo a primeira 
+cria??o pendente
+AssertionError: expected [ 201, 201 ] to deeply equal [ 201, 409 ]
+
+- Expected
++ Received
+
+  [
+    201,
+-   409,
++   201,
+  ]
+
+ ❯ test/integration/api.test.ts:174:71
+    172|       releaseFirst();
+    173|       const responses = [await first, second];
+    174|       expect(responses.map((response) => response.statusCode).sort()).…
+       |                                                                       ^
+    175|       expect(await prisma.workoutSession.count({ where: { workoutDayId…
+    176|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 1 skipped (2)
+      Tests  3 failed | 1 passed | 16 skipped (20)
+   Start at  20:51:06
+   Duration  3.26s (transform 229ms, setup 59ms, import 2.33s, tests 485ms, environment 0ms)
+
+ ELIFECYCLE  Test failed. See above for more details.

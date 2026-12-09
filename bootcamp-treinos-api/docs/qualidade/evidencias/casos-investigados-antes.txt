@@ -1,0 +1,45 @@
+  it("preserva a data da primeira conclusão no reenvio", async () => {
+    const { id, headers } = await createUser();
+    const { day, path } = await createDay(id);
+    const completedAt = new Date("2026-12-07T15:10:00Z");
+    const session = await prisma.workoutSession.create({
+      data: { workoutDayId: day.id, startedAt: new Date("2026-12-07T15:00:00Z"), completedAt },
+    });
+    await app.inject({
+      method: "PATCH",
+      url: `${path}/${session.id}`,
+      headers,
+      payload: { completedAt: "2026-12-07T15:20:00Z" },
+    });
+    expect(await prisma.workoutSession.findUnique({ where: { id: session.id } }))
+      .toMatchObject({ completedAt });
+  });
+
+  it("investiga a corrida mantendo a primeira cria??o pendente", async () => {
+    const { id, headers } = await createUser();
+    const { day, path } = await createDay(id);
+    const create = prisma.workoutSession.create.bind(prisma.workoutSession);
+    let releaseFirst!: () => void;
+    let signalFirst!: () => void;
+    const firstReachedCreate = new Promise<void>((resolve) => { signalFirst = resolve; });
+    const release = new Promise<void>((resolve) => { releaseFirst = resolve; });
+    const spy = vi.spyOn(prisma.workoutSession, "create").mockImplementationOnce((args) => {
+      signalFirst();
+      return release.then(() => create(args)) as ReturnType<typeof create>;
+    });
+    const start = () => app.inject({ method: "POST", url: path, headers });
+    const first = start();
+    try {
+      await Promise.race([firstReachedCreate, first]);
+      const second = await start();
+      releaseFirst();
+      const responses = [await first, second];
+      expect(responses.map((response) => response.statusCode).sort()).toEqual([201, 409]);
+      expect(await prisma.workoutSession.count({ where: { workoutDayId: day.id, completedAt: null } })).toBe(1);
+    } finally {
+      releaseFirst();
+      await first;
+      spy.mockRestore();
+    }
+  });
+

@@ -1,0 +1,68 @@
+
+> bootcamp-treinos-api@1.0.0 test 
+> vitest run "--project" "integration"
+
+
+ RUN  v4.1.12 
+
+ ❯ |integration| test/integration/api.test.ts (12 tests | 2 failed) 1003ms
+     × rejeita intervalo de datas invertido 17ms
+     × preserva a data da primeira conclusão no reenvio 26ms
+node.exe : 
+No pnpm.ps1:24 caractere:5
++     & "node$exe"  "$basedir/../../../../../Program Files/nodejs/node_ ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| test/integration/api.test.ts > Regressões investigadas > rejeita intervalo de datas invertido
+AssertionError: expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ test/integration/api.test.ts:135:33
+    133|     const { headers } = await createUser();
+    134|     const response = await app.inject({ url: "/stats?from=2026-12-08&t…
+    135|     expect(response.statusCode).toBe(400);
+       |                                 ^
+    136|   });
+    137|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |integration| test/integration/api.test.ts > Regressões investigadas > preserva a data da primeira conclusão no 
+reenvio
+AssertionError: expected { …(6) } to match object { Object (completedAt) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "completedAt": 2026-12-07T15:10:00.000Z,
++   "completedAt": 2026-12-07T15:20:00.000Z,
+  }
+
+ ❯ test/integration/api.test.ts:152:8
+    150|     });
+    151|     expect(await prisma.workoutSession.findUnique({ where: { id: sessi…
+    152|       .toMatchObject({ completedAt });
+       |        ^
+    153|   });
+    154|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 17 passed (19)
+   Start at  20:50:33
+   Duration  5.47s (transform 258ms, setup 61ms, import 3.59s, tests 1.16s, environment 0ms)
+
+ ELIFECYCLE  Test failed. See above for more details.

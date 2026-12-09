@@ -17,36 +17,35 @@ interface OutputDto {
 
 export class UpdateWorkoutSession {
   async execute(dto: InputDto): Promise<OutputDto> {
-    const session = await prisma.workoutSession.findFirst({
-      where: {
-        id: dto.sessionId,
-        workoutDayId: dto.workoutDayId,
-        workoutDay: {
-          workoutPlanId: dto.workoutPlanId,
-          workoutPlan: {
-            userId: dto.userId,
-          },
+    const where = {
+      id: dto.sessionId,
+      workoutDayId: dto.workoutDayId,
+      workoutDay: {
+        workoutPlanId: dto.workoutPlanId,
+        workoutPlan: {
+          userId: dto.userId,
         },
       },
-    });
+    };
+
+    // O predicado impede que dois PATCH concorrentes gravem a conclus?o.
+    const [updatedSession] = dto.completedAt
+      ? await prisma.workoutSession.updateManyAndReturn({
+          where: { ...where, completedAt: null },
+          data: { completedAt: new Date(dto.completedAt) },
+        })
+      : [];
+    const session =
+      updatedSession ?? (await prisma.workoutSession.findFirst({ where }));
 
     if (!session) {
       throw new NotFoundError("Workout session not found");
     }
 
-    const updatedSession = await prisma.workoutSession.update({
-      where: { id: session.id },
-      data: {
-        ...(dto.completedAt
-          ? { completedAt: new Date(dto.completedAt) }
-          : {}),
-      },
-    });
-
     return {
-      id: updatedSession.id,
-      startedAt: updatedSession.startedAt?.toISOString() ?? null,
-      completedAt: updatedSession.completedAt?.toISOString() ?? null,
+      id: session.id,
+      startedAt: session.startedAt?.toISOString() ?? null,
+      completedAt: session.completedAt?.toISOString() ?? null,
     };
   }
 }
