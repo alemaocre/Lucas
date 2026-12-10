@@ -7,6 +7,7 @@
 - [Regra de negócio da conclusão](regra-de-conclusao.md)
 - [Execução local com o banco original](execucao-local.md)
 - [Resultados técnicos](resultados.md)
+- [Conferência da entrega acadêmica e índice das capturas](conferencia-entrega.md)
 
 - [Configuração em outro computador](guia-outro-computador.md)
 

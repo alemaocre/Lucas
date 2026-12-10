@@ -1,0 +1,34 @@
+# Configurações locais e arquivos que podem conter credenciais
+.env
+.env.*
+.envrc
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.dump
+
+# Dependências, caches e saídas geradas
+node_modules/
+.pnpm-store/
+.next/
+.turbo/
+.cache/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Materiais originais e evidências locais que ficam fora da publicação
+/documentos-professor/
+/evidencias/*
+!/evidencias/EV-01-Testes-e-Cobertura.jpeg
+!/evidencias/EV-01B-Relatorio-Cobertura.jpeg
+!/evidencias/MAN-06_01b_bora-contraste.png
+!/evidencias/MAN-06_01d_barra-contraste.png
+!/evidencias/MAN-06_05_zoom-200.png
+!/evidencias/MAN-06_selo-concluido-cortado.png
+/bootcamp-treinos-api/docs/qualidade/evidencias/entrega/EV-03_02_DEF-01_depois.txt
+/bootcamp-treinos-api/docs/qualidade/evidencias/entrega/EV-05_execucao.txt

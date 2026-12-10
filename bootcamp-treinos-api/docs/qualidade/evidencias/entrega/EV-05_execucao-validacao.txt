@@ -1,0 +1,19 @@
+TAP version 13
+# Banco confirmado: bootcamp_treinos_test.
+# Frontend confirmado na API E2E da porta 18080.
+# Edge: login exigido sem sessão; treino iniciou, persistiu após recarga e foi concluído; uma sessão concluída no banco; histórico acessível.
+# Subtest: E2E-01 | inicia, recarrega e conclui um treino na interface
+ok 1 - E2E-01 | inicia, recarrega e conclui um treino na interface
+  ---
+  duration_ms: 14099.5952
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15031.605

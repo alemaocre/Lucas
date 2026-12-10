@@ -1,0 +1,48 @@
+
+> bootcamp-treinos-api@1.0.0 test <workspace>/bootcamp-treinos-api
+> vitest run "--project" "integration" "-t" "rejeita intervalo de datas invertido" "--reporter=verbose"
+
+
+ RUN  v4.1.12 <workspace>/bootcamp-treinos-api
+
+ ↓ |integration| test/integration/api.test.ts > Autenticação > rejeita ausência de cookie
+ ↓ |integration| test/integration/api.test.ts > Autenticação > aceita uma sessão persistida e assinada pelo segredo de teste
+ ↓ |integration| test/integration/api.test.ts > Autenticação > rejeita uma sessão vencida
+ ↓ |integration| test/integration/api.test.ts > Autenticação > encaminha a consulta de sessão pela rota do Better Auth
+ ↓ |integration| test/integration/api.test.ts > Home e estatísticas > rejeita uma data inválida
+ ↓ |integration| test/integration/api.test.ts > Home e estatísticas > isola os dados de outro usuário na home
+ ↓ |integration| test/integration/api.test.ts > Home e estatísticas > inclui os extremos e exclui os dias imediatamente fora do intervalo
+ ↓ |integration| test/integration/api.test.ts > Sessões de treino > persiste a abertura, recusa duplicata e permite concluir
+ ↓ |integration| test/integration/api.test.ts > Sessões de treino > não permite iniciar treino de outro usuário
+ ✓ |integration| test/integration/api.test.ts > Regressões investigadas > rejeita intervalo de datas invertido 108ms
+ ↓ |integration| test/integration/api.test.ts > Regressões investigadas > serializa dois in?cios enquanto o dia do treino est? bloqueado
+ ↓ |integration| test/integration/api.test.ts > Rotas usadas pelos fluxos de treino > cria um plano, substitui o ativo e retorna o dia com exercícios ordenados
+ ↓ |integration| test/integration/api.test.ts > Rotas usadas pelos fluxos de treino > atualiza o perfil parcialmente e preserva os campos anteriores
+ ↓ |integration| test/integration/api.test.ts > Rotas usadas pelos fluxos de treino > protege 'GET' '/me'
+ ↓ |integration| test/integration/api.test.ts > Rotas usadas pelos fluxos de treino > protege 'PUT' '/me'
+ ↓ |integration| test/integration/api.test.ts > Rotas usadas pelos fluxos de treino > protege 'GET' '/stats?from=2026-12-07&to=2026-12-07'
+ ↓ |integration| test/integration/api.test.ts > Rotas usadas pelos fluxos de treino > protege 'GET' '/workout-plans'
+ ↓ |integration| test/integration/api.test.ts > Rotas usadas pelos fluxos de treino > protege 'POST' '/workout-plans'
+ ↓ |integration| test/integration/api.test.ts > Rotas usadas pelos fluxos de treino > protege 'GET' '/workout-plans/p'
+ ↓ |integration| test/integration/api.test.ts > Rotas usadas pelos fluxos de treino > protege 'GET' '/workout-plans/p/days/d'
+ ↓ |integration| test/integration/api.test.ts > Rotas usadas pelos fluxos de treino > protege 'POST' '/workout-plans/p/days/d/sessions'
+ ↓ |integration| test/integration/api.test.ts > Rotas usadas pelos fluxos de treino > protege 'PATCH' '/workout-plans/p/days/d/sessions/s'
+ ↓ |integration| test/integration/api.test.ts > Rotas usadas pelos fluxos de treino > publica o OpenAPI da aplicação
+ ↓ |integration| test/integration/api.test.ts > Primeira conclusão da sessão > retorna a sessão existente sem gravar a segunda data
+ ↓ |integration| test/integration/api.test.ts > Primeira conclusão da sessão > retorna a mesma data persistida em dois PATCH concorrentes
+ ↓ |integration| test/integration/api.test.ts > Primeira conclusão da sessão > mantém 404 ao concluir sessão de outro usuário
+ ↓ |integration| test/integration/api.test.ts > preserva a rota raiz e permite criar o primeiro plano ativo
+ ↓ |integration| test/integration/api.test.ts > encerra a sessão pelo Better Auth e recusa o cookie antigo
+ ↓ |integration| test/integration/api.test.ts > mantém o contrato de erros do perfil em caso de indisponibilidade ou usuário ausente
+ ↓ |integration| test/integration/coach.test.ts > rejeita acesso sem sessão antes de acionar a IA
+ ↓ |integration| test/integration/coach.test.ts > rejeita corpo inválido antes de acionar a IA
+ ↓ |integration| test/integration/coach.test.ts > envia mensagem inicial ao mock OpenAI e encaminha o stream
+ ↓ |integration| test/integration/coach.test.ts > envia o histórico existente ao mock Google
+ ↓ |integration| test/integration/coach.test.ts > encaminha resposta do SDK sem corpo
+ ↓ |integration| test/integration/coach.test.ts > retorna erro interno quando o SDK falha
+ ↓ |integration| test/integration/coach.test.ts > executa ferramentas com o usuário autenticado e trata ausência de dados
+
+ Test Files  1 passed | 1 skipped (2)
+      Tests  1 passed | 35 skipped (36)
+   Start at  21:48:44
+   Duration  4.70s (transform 320ms, setup 94ms, import 3.61s, tests 425ms, environment 0ms)

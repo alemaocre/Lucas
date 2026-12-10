@@ -18,3 +18,27 @@ Para cada função, a análise parte de um caminho linear e soma um para cada de
 O fluxo de StartWorkoutSession vai da busca e bloqueio do dia para uma saída 404, ou para a consulta de sessão em andamento. Essa consulta leva à saída 409 ou à criação que retorna 201. A concorrência testa o caminho que o grafo sequencial não descreve sozinho. O PostgreSQL bloqueia o mesmo dia até a primeira transação terminar e a próxima consulta observa a sessão criada sob Read Committed.
 
 A cobertura do V8 é uma medição de execução e usa sua própria instrumentação. Seu percentual de branches não é uma contagem de complexidade ciclomática.
+
+## CFG do callback transacional de StartWorkoutSession.execute
+
+O grafo considera o callback que decide se a sessão será criada. O mapeamento do DTO após a transação e falhas implícitas de infraestrutura ficam fora desse recorte. Os retornos e as exceções explícitas convergem em uma única saída.
+
+```mermaid
+flowchart LR
+    A([A · Entrada]) --> B{B · Consulta com bloqueio encontrou o dia autorizado?}
+    B -->|Não| C[C · NotFoundError]
+    B -->|Sim| D{D · Consulta encontrou sessão em andamento?}
+    D -->|Sim| E[E · SessionAlreadyStartedError]
+    D -->|Não| F[F · Criar e retornar sessão]
+    C --> G([G · Saída])
+    E --> G
+    F --> G
+```
+
+| Método | Contagem | V(G) |
+| --- | --- | ---: |
+| Arestas e nós | 8 arestas − 7 nós + 2 × 1 componente conectado | 3 |
+| Predicados binários | 2 decisões + 1 | 3 |
+| Regiões do grafo planar | 2 regiões internas + 1 externa | 3 |
+
+Caminhos independentes: `A–B–C–G` (404), `A–B–D–E–G` (409) e `A–B–D–F–G` (201). Os testes de integração TR01–TR03 cobrem esses retornos. A regressão concorrente exercita ainda a espera pelo bloqueio e a reavaliação da sessão dentro da transação. [Matriz](matriz.md) · [Use case](../../src/usecases/StartWorkoutSession.ts)

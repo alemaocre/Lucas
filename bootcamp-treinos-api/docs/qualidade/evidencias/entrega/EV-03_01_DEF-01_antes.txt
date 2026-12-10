@@ -1,0 +1,13 @@
+﻿ FAIL  |integration| test/integration/api.test.ts > Regressões investigadas > rejeita intervalo de datas invertido
+AssertionError: expected 200 to be 400 // Object.is equality
+- Expected
++ Received
+- 400
++ 200
+ ❯ test/integration/api.test.ts:135:33
+    133|     const { headers } = await createUser();
+    134|     const response = await app.inject({ url: "/stats?from=2026-12-08&t…
+    135|     expect(response.statusCode).toBe(400);
+       |                                 ^
+    136|   });
+    137|

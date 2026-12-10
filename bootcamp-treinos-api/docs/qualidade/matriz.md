@@ -10,7 +10,7 @@ Os IDs identificam cenários do trabalho técnico. Uma linha pode ter vários ex
 | AU01–AU04 | test/integration/api.test.ts | Integração | Equivalência | Cookie ausente, válido e vencido; consulta da sessão real via /api/auth/get-session. |
 | HM07–HM08 | test/integration/api.test.ts | Integração | Equivalência | Data impossível retorna 400; plano e consistência são limitados ao usuário da sessão. |
 | ST03–ST04 | test/integration/api.test.ts | Integração | Valores-limite | Dias imediatamente antes e depois são excluídos; primeiro e último dias entram. Ordem invertida retorna 400. |
-| UT01?UT05 | test/unit/workout-session.test.ts | Unitário | Tabela de decisão | Dia ausente, sessão aberta, data ISO do início, sessão ausente e atualização vazia. |
+| UT01–UT05 | test/unit/workout-session.test.ts | Unitário | Tabela de decisão | Dia ausente, sessão aberta, data ISO do início, sessão ausente e atualização vazia. |
 | TR01–TR03 | test/integration/api.test.ts | Integração | Máquina de estados e equivalência | Iniciar, rejeitar duplicata, rejeitar timestamp inválido, concluir e reiniciar; bloquear acesso de outro usuário; concorrência permite uma abertura e um conflito. |
 | PL01 | test/integration/api.test.ts | Integração | Transição de estado | Criar plano substitui o ativo do mesmo usuário; lista e detalhe refletem o estado, exercícios vêm ordenados e o visitante recebe 404. |
 | PF01 | test/integration/api.test.ts | Integração | Equivalência | Perfil inicialmente vazio retorna 404; atualizações parciais preservam campos anteriores. |
@@ -48,3 +48,22 @@ Os IDs identificam cenários do trabalho técnico. Uma linha pode ter vários ex
 | Sem sessão em andamento | Dois POST simultâneos | Um 201, um 409 e uma única sessão em andamento |
 | Concluída | PATCH com outra data válida | 200 com o horário original |
 | Em andamento | Dois PATCH de conclusão simultâneos | Dois HTTP 200 com a mesma data persistida |
+
+## Rastreabilidade dos testes manuais
+
+Os passos e resultados esperados estão no [roteiro manual](roteiro-manual.md). Os resultados observados e os nomes previstos das capturas estão na [consolidação](resultados.md#consolidação-dos-testes-manuais). As correspondências abaixo indicam cenários automatizados relacionados. Os resultados manuais seguem o registro da execução observada.
+
+| Caso manual | Cenários automatizados relacionados | Observações de rastreabilidade |
+| --- | --- | --- |
+| MAN-01 — Login | AU01–AU04, AU14–AU17 | A integração real com Google foi exercitada na execução manual. |
+| MAN-02 — Treino | HM01–HM06, ST01–ST04, TR01–TR06 | A confirmação de sessão única foi observada no banco. O HTTP da segunda tentativa manual ficou sem registro. |
+| MAN-03 — Coach | IA01–IA07 | A resposta progressiva real foi observada. O caminho de falha foi exercitado na suíte com mocks e ficou pendente na interface. [Achados manuais](defeitos.md#achados-dos-testes-manuais) |
+| MAN-04 — Teclado e foco | — | A execução manual registrou o comportamento de `Esc` e o destino do foco ao fechar o Coach. [Achados manuais](defeitos.md#achados-dos-testes-manuais) |
+| MAN-05 — Leitor de tela | — | Não executado. |
+| MAN-06 — Contraste, área de toque e responsividade | — | Medições, cálculos, falhas e limitações estão no [resultado do MAN-06](resultados.md#man-06--contraste-no-tema-claro). |
+
+## E2E automatizado
+
+| ID | Fluxo e entrada | Esperado | Resultado observado e evidência |
+| --- | --- | --- | --- |
+| E2E-01 | Abrir a home sem sessão. Entrar com sessão sintética e plano do dia. Iniciar, recarregar, concluir, recarregar e abrir o histórico no Edge via Playwright. | Acesso anônimo redirecionado ao login. Treino em andamento após recarga, selo de conclusão persistido e histórico acessível, com uma única sessão concluída no banco. | Aprovado. [Execução e capturas da EV-05](conferencia-entrega.md#ev-05--e2e-automatizado-em-navegador). |
